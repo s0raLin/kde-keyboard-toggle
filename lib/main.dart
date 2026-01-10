@@ -7,9 +7,9 @@ void main() async {
   await windowManager.ensureInitialized();
 
   WindowOptions windowOptions = const WindowOptions(
-    size: Size(400, 500),
-    minimumSize: Size(400, 500),
-    maximumSize: Size(400, 500),
+    size: Size(400, 600),
+    minimumSize: Size(400, 600),
+    maximumSize: Size(400, 600),
     center: true,
     backgroundColor: Colors.transparent,
     skipTaskbar: false,
@@ -20,17 +20,17 @@ void main() async {
     await windowManager.focus();
   });
 
-  runApp(const MainApp());
+  runApp(MainPage());
 }
 
-class MainApp extends StatefulWidget {
-  const MainApp({super.key});
+class MainPage extends StatefulWidget {
+  const MainPage({super.key});
 
   @override
-  State<MainApp> createState() => _MainAppState();
+  State<MainPage> createState() => _MainPageState();
 }
 
-class _MainAppState extends State<MainApp> {
+class _MainPageState extends State<MainPage> {
   bool _isKeyboardEnabled = true; // 初始状态启用
 
   Future<void> _toggleKeyboard() async {
@@ -53,10 +53,6 @@ class _MainAppState extends State<MainApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-        visualDensity: VisualDensity.adaptivePlatformDensity,
-      ),
       home: Scaffold(
         appBar: AppBar(title: const Text('键盘控制'), centerTitle: true),
         body: Center(
